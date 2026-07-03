@@ -17,6 +17,11 @@ def get_stock_price(ticker):
 def main():
     tickers = ["GOOG", "GOOGL"]
     results = {}
+
+    print("*" * 30)
+    print("      STOCK PRICE ALERT")
+    print("*" * 30)
+
     for ticker in tickers:
         price = get_stock_price(ticker)
         if price is not None:
@@ -24,6 +29,8 @@ def main():
             print(f"The current price of {ticker} is ${price:.2f}")
         else:
             print(f"Could not retrieve price for {ticker}")
+
+    print("*" * 30)
 
     if not results:
         sys.exit(1)
