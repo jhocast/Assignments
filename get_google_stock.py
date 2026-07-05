@@ -21,12 +21,17 @@ def main():
         price = get_stock_price(ticker)
         if price is not None:
             results[ticker] = price
-            print(f"The current price of {ticker} is ${price:.2f}")
-        else:
-            print(f"Could not retrieve price for {ticker}")
 
     if not results:
+        print("Could not retrieve any stock prices.")
         sys.exit(1)
+
+    print("*" * 30)
+    print("      STOCK PRICE ALERT")
+    print("*" * 30)
+    for ticker, price in results.items():
+        print(f"{ticker}: ${price:.2f}")
+    print("*" * 30)
 
 if __name__ == "__main__":
     main()
