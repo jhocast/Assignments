@@ -11,21 +11,29 @@ def get_stock_price(ticker):
         price = data["Close"].iloc[-1]
         return price
     except Exception as e:
-        print(f"Error fetching {ticker}: {e}")
+        # Standard error reporting is handled in main
         return None
 
 def main():
     tickers = ["GOOG", "GOOGL"]
-    results = {}
+    width = 30
+
+    print("=" * width)
+    print("STOCK PRICE ALERT".center(width))
+    print("=" * width)
+
+    results_found = False
     for ticker in tickers:
         price = get_stock_price(ticker)
         if price is not None:
-            results[ticker] = price
-            print(f"The current price of {ticker} is ${price:.2f}")
+            print(f"{ticker}: ${price:.2f}")
+            results_found = True
         else:
-            print(f"Could not retrieve price for {ticker}")
+            print(f"{ticker}: Error")
 
-    if not results:
+    print("=" * width)
+
+    if not results_found:
         sys.exit(1)
 
 if __name__ == "__main__":
