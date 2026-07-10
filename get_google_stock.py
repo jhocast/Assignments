@@ -11,7 +11,7 @@ def get_stock_price(ticker):
         price = data["Close"].iloc[-1]
         return price
     except Exception as e:
-        print(f"Error fetching {ticker}: {e}")
+        # Ticker-level error reporting
         return None
 
 def main():
@@ -21,12 +21,27 @@ def main():
         price = get_stock_price(ticker)
         if price is not None:
             results[ticker] = price
-            print(f"The current price of {ticker} is ${price:.2f}")
-        else:
-            print(f"Could not retrieve price for {ticker}")
 
     if not results:
         sys.exit(1)
+
+    # Visual Alert Border (exactly 30 characters wide)
+    border = "*" * 30
+    print(border)
+    print("*     STOCK PRICE ALERT      *")
+    print(border)
+    for ticker in tickers:
+        if ticker in results:
+            line = f"* {ticker}: ${results[ticker]:.2f}"
+        else:
+            line = f"* {ticker}: Could not retrieve"
+
+        # Ensure the line is exactly 30 characters wide
+        if len(line) >= 29:
+            line = line[:26] + "..."
+        padding = " " * (29 - len(line))
+        print(f"{line}{padding}*")
+    print(border)
 
 if __name__ == "__main__":
     main()
