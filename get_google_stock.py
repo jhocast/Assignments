@@ -1,29 +1,44 @@
 import yfinance as yf
 import sys
+import contextlib
+import os
 
 def get_stock_price(ticker):
     try:
-        stock = yf.Ticker(ticker)
-        # Fetching the most recent closing price
-        data = stock.history(period="1d")
-        if data.empty:
-            return None
-        price = data["Close"].iloc[-1]
-        return price
-    except Exception as e:
-        print(f"Error fetching {ticker}: {e}")
+        # Redirect stdout and stderr to null to suppress yfinance internal error logs
+        with open(os.devnull, 'w') as fnull:
+            with contextlib.redirect_stderr(fnull), contextlib.redirect_stdout(fnull):
+                stock = yf.Ticker(ticker)
+                # Fetching the most recent closing price
+                data = stock.history(period="1d")
+                if data.empty:
+                    return None
+                price = data["Close"].iloc[-1]
+                return price
+    except Exception:
         return None
 
 def main():
     tickers = ["GOOG", "GOOGL"]
     results = {}
+
+    width = 30
+    border = "*" * width
+    print(border)
+    print("STOCK PRICE ALERT".center(width))
+    print(border)
+
     for ticker in tickers:
         price = get_stock_price(ticker)
         if price is not None:
             results[ticker] = price
-            print(f"The current price of {ticker} is ${price:.2f}")
+            line = f"{ticker}: ${price:.2f}"
+            print(line.center(width))
         else:
-            print(f"Could not retrieve price for {ticker}")
+            line = f"{ticker}: ERROR"
+            print(line.center(width))
+
+    print(border)
 
     if not results:
         sys.exit(1)
